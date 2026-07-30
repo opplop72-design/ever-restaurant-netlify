@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <title>Manage request — Ever</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="utility-body">
+  <main class="utility-page">
+    <a class="utility-brand" href="/"><span>EVER</span><small>RESERVATIONS</small></a>
+    <section class="utility-card" id="lookup-card">
+      <p class="eyebrow dark">Private salon</p>
+      <h1>Manage your request.</h1>
+      <p>Enter the booking code from your email and the same email address used in the form.</p>
+      <form id="lookup-form" class="utility-form">
+        <label class="field"><span>Booking code</span><input name="bookingCode" placeholder="EVR-ABC123" autocomplete="off" required></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <button class="button button-dark full" type="submit">Find my request</button>
+      </form>
+      <a class="text-link dark" href="/">← Return to website</a>
+    </section>
+    <section class="utility-card" id="result-card" hidden></section>
+  </main>
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="/js/manage.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <title>Staff reservations — Ever</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="staff-body">
+  <main class="staff-login" id="login-view">
+    <a class="utility-brand" href="/"><span>EVER</span><small>STAFF</small></a>
+    <section class="utility-card compact">
+      <p class="eyebrow dark">Authorised staff only</p>
+      <h1>Open the dashboard.</h1>
+      <form id="login-form" class="utility-form">
+        <label class="field"><span>Staff email</span><input name="email" type="email" value="manager@ever-demo.local" autocomplete="username" required></label>
+        <label class="field"><span>Password</span><input name="password" type="password" value="EverDemo2026!" autocomplete="current-password" required></label>
+        <button class="button button-dark full" type="submit">Log in</button>
+      </form>
+      <div class="demo-credentials"><strong>Demo access</strong><span>manager@ever-demo.local</span><span>EverDemo2026!</span></div>
+      <a class="text-link dark" href="/">← Return to restaurant</a>
+    </section>
+  </main>
+
+  <div class="staff-app" id="dashboard-view" hidden>
+    <aside class="staff-sidebar">
+      <a class="staff-logo" href="/"><span>EVER</span><small>OPERATIONS</small></a>
+      <nav>
+        <button class="side-link active" type="button" data-view="reservations"><span>Reservations</span><b id="pending-badge">0</b></button>
+        <button class="side-link" type="button" data-view="emails"><span>Email activity</span></button>
+        <a class="side-link" href="/" target="_blank"><span>Open website ↗</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="install-button" id="install-button" type="button" hidden>Add to phone home screen</button>
+        <div class="staff-person"><strong id="staff-name">Ever Manager</strong><span id="staff-role">Manager</span></div>
+        <button class="logout-button" id="logout-button" type="button">Log out</button>
+      </div>
+    </aside>
+
+    <main class="staff-main">
+      <header class="staff-topbar">
+        <button class="staff-menu-button" id="staff-menu-button" type="button" aria-label="Open staff menu">☰</button>
+        <div><p class="eyebrow dark">Private Salon</p><h1 id="dashboard-title">Reservations</h1></div>
+        <div class="system-status"><span id="email-dot"></span><div><strong id="email-mode">Email preview mode</strong><small id="restaurant-email"></small></div></div>
+      </header>
+
+      <section id="reservations-view">
+        <div class="metric-grid">
+          <article><span>Waiting for review</span><strong id="metric-pending">0</strong></article>
+          <article><span>Today's requests</span><strong id="metric-today">0</strong></article>
+          <article><span>Today's confirmed guests</span><strong id="metric-guests">0</strong></article>
+          <article><span>Upcoming confirmed</span><strong id="metric-upcoming">0</strong></article>
+        </div>
+
+        <form class="staff-filters" id="filter-form">
+          <label><span>Status</span><select name="status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="suggested">Suggested</option><option value="confirmed">Confirmed</option><option value="arrived">Arrived</option><option value="completed">Completed</option><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option><option value="no-show">No-show</option></select></label>
+          <label><span>Date</span><input type="date" name="date"></label>
+          <label class="search-filter"><span>Search</span><input name="search" placeholder="Name, phone, code…"></label>
+          <button class="button button-dark" type="submit">Apply</button>
+          <button class="button button-quiet" id="reset-filters" type="button">Reset</button>
+          <a class="button button-quiet" href="/api/staff/export.csv">Export CSV</a>
+        </form>
+
+        <div class="staff-section-head"><div><h2>Reservation requests</h2><p id="result-count">Loading…</p></div><button class="button button-dark" id="refresh-button" type="button">Refresh</button></div>
+        <div class="reservation-list" id="reservation-list"><div class="empty-state">Loading reservations…</div></div>
+      </section>
+
+      <section id="emails-view" hidden>
+        <div class="staff-section-head"><div><h2>Email activity</h2><p>Shows customer and restaurant notifications created by the system.</p></div><button class="button button-dark" id="refresh-emails" type="button">Refresh</button></div>
+        <div class="email-log" id="email-log"><div class="empty-state">Loading email activity…</div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="reservation-dialog" id="reservation-dialog">
+    <form method="dialog" class="dialog-shell">
+      <button class="dialog-close" value="close" aria-label="Close">×</button>
+      <div id="dialog-content"></div>
+    </form>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="/js/staff.js"></script>
+</body>
+</html>

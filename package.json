@@ -1,0 +1,18 @@
+{
+  "name": "ever-restaurant-netlify",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ever Restaurant website with Netlify Functions, persistent Netlify Blobs reservations, staff dashboard and optional email delivery.",
+  "scripts": {
+    "build": "node -e \"console.log('Static site and Netlify Functions ready')\"",
+    "check": "node --check netlify/functions/api.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^7.3.0",
+    "nodemailer": "^7.0.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
